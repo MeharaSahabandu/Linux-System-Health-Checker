@@ -29,7 +29,17 @@ check_cpu(){
     fi
 }
 
+check_memory(){
+    MEM_USAGE=$(free | grep Mem | awk '{print $3/$2 * 100.0}')
+    echo "Memory usage is $MEM_USAGE%"
+    if (( $(echo "$MEM_USAGE > $MEM_LIMIT" | bc -l) )); then
+        echo "Warning: Memory usage is above threshold of $MEM_LIMIT%"
+    fi
+}
+
 #Main
 system_info
 
 check_cpu
+
+check_memory
