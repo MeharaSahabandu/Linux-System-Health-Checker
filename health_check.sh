@@ -8,7 +8,28 @@
 # 7. function top_processes  -> ps sorted by cpu/mem
 # 8. main: call everything, send output to screen AND report file
 
+# ===== Settings =====
+CPU_LIMIT=80
+MEM_LIMIT=80
+DISK_LIMIT=80
 
 
-#test
-echo "starting health check script"
+system_info (){
+    echo "System Information:"
+    echo "Hostname: $(hostname)"
+    echo "Kernel: $(uname -r)"  
+    echo "Uptime: $(uptime -p)"
+}
+
+check_cpu(){
+    CPU_USAGE=$(top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8}')
+    echo "CPU usage is $CPU_USAGE%"
+    if (( $(echo "$CPU_USAGE > $CPU_LIMIT" | bc -l) )); then
+        echo "Warning: CPU usage is above threshold of $CPU_LIMIT%"
+    fi
+}
+
+#Main
+system_info
+
+check_cpu
