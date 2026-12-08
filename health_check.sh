@@ -4,9 +4,7 @@
 # 3. function check_cpu      -> top -bn1, work out usage, compare against threshold
 # 4. function check_memory   -> free, work out % used, compare against threshold
 # 5. function check_disk     -> df, LOOP over each filesystem, warn if above threshold
-# 6. function check_services -> LOOP over an array of services, systemctl is-active
-# 7. function top_processes  -> ps sorted by cpu/mem
-# 8. main: call everything, send output to screen AND report file
+
 
 # ===== Settings =====
 CPU_LIMIT=80
