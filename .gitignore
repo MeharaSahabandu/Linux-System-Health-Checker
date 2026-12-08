@@ -1,0 +1,11 @@
+# Generated health reports
+reports/
+
+# Log files
+*.log
+
+# Editor and OS junk files
+.vscode/
+*.swp
+*~
+.DS_Store

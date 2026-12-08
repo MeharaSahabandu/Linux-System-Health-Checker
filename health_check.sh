@@ -15,7 +15,7 @@ DISK_LIMIT=80
 
 
 system_info (){
-    echo "System Information:"
+    echo "==========System Information:"
     echo "Hostname: $(hostname)"
     echo "Kernel: $(uname -r)"  
     echo "Uptime: $(uptime -p)"
@@ -31,10 +31,20 @@ check_cpu(){
 
 check_memory(){
     MEM_USAGE=$(free | grep Mem | awk '{print $3/$2 * 100.0}')
-    echo "Memory usage is $MEM_USAGE%"
+    echo "==========Memory usage is $MEM_USAGE%"
     if (( $(echo "$MEM_USAGE > $MEM_LIMIT" | bc -l) )); then
         echo "Warning: Memory usage is above threshold of $MEM_LIMIT%"
     fi
+}
+
+check_disk(){
+    echo "==========Disk usage:"
+    df -h | while read line; do
+        USAGE=$(echo $line | awk '{print $5}' | sed 's/%//')
+        if [[ $USAGE =~ ^[0-9]+$ ]] && (( USAGE > DISK_LIMIT )); then
+            echo "Warning: Disk usage for $(echo $line | awk '{print $1}') is above threshold of $DISK_LIMIT%"
+        fi
+    done
 }
 
 #Main
@@ -43,3 +53,5 @@ system_info
 check_cpu
 
 check_memory
+
+check_disk
